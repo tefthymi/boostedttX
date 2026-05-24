@@ -1,0 +1,86 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/awkward/operations/convert.py", line 262, in to_numpy
+    out = numpy.concatenate(contents)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/awkward/nplike.py", line 196, in concatenate
+    return self._module.concatenate(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.exceptions.DTypePromotionError: The DType <class 'numpy.dtypes.VoidDType'> could not be promoted by <class 'numpy.dtypes.Float64DType'>. This means that no common DType exists for the given inputs. For example they cannot be stored in a single array unless the dtype is `object`. The full list of DTypes is: (<class 'numpy.dtypes.VoidDType'>, <class 'numpy.dtypes.Float64DType'>)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1839, in _work_function
+    out = processor_instance.process(events)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pocket_coffea/workflows/base.py", line 867, in process
+    self.fill_column_accumulators(variation)
+  File "/usr/local/lib/python3.11/site-packages/pocket_coffea/workflows/base.py", line 560, in fill_column_accumulators
+    self._dataset: self.column_managers[subs].fill_columns_accumulators(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pocket_coffea/lib/columns_manager.py", line 125, in fill_columns_accumulators
+    ak.to_numpy(
+  File "/usr/local/lib/python3.11/site-packages/awkward/operations/convert.py", line 196, in to_numpy
+    return to_numpy(array.layout, allow_missing=allow_missing)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/awkward/operations/convert.py", line 264, in to_numpy
+    raise ValueError(
+ValueError: cannot convert <UnionArray8_64>
+    <tags><Index8 i="[0 0 0 1 1 1 1 1 1 1 ... 0 1 1 1 0 0 0 1 1 1]" offset="0" length="249" at="0x5555615a3a30"/></tags>
+    <index><Index64 i="[14 15 16 0 0 0 0 0 0 0 ... 880 0 0 0 900 901 902 0 0 0]" offset="0" length="249" at="0x55556b1a5800"/></index>
+    <content tag="0">
+        <RecordArray length="959">
+            <parameters>
+                <param key="__record__">"PtEtaPhiMLorentzVector"</param>
+            </parameters>
+            <field index="0" key="pt">
+                <NumpyArray format="f" shape="959" data="1 1 1 1 1 ... 1 1 1 1 1" at="0x55556379b6f0"/>
+            </field>
+            <field index="1" key="eta">
+                <NumpyArray format="f" shape="959" data="-1 -1 -1 -1 -1 ... -1 -1 -1 -1 -1" at="0x55556adda160"/>
+            </field>
+            <field index="2" key="phi">
+                <NumpyArray format="f" shape="959" data="-2.14159 -2.14159 -2.14159 -2.14159 -2.14159 ... -2.14159 -2.14159 -2.14159 -2.14159 -2.14159" at="0x55556b168220"/>
+            </field>
+            <field index="3" key="mass">
+                <NumpyArray format="f" shape="959" data="1 1 1 1 1 ... 1 1 1 1 1" at="0x5555624880a0"/>
+            </field>
+        </RecordArray>
+    </content>
+    <content tag="1">
+        <NumpyArray format="d" shape="1" data="-999" at="0x555567669a60"/>
+    </content>
+</UnionArray8_64> into np.ndarray
+
+(https://github.com/scikit-hep/awkward-1.0/blob/1.10.5/src/awkward/operations/convert.py#L266)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/pocket_coffea/utils/logging.py", line 144, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1885, in __call__
+    wrapped_out = self.run(fileset, processor_instance, treename)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 2035, in run
+    wrapped_out, e = executor(chunks, closure, None)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 858, in __call__
+    accumulate(
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/accumulator.py", line 95, in accumulate
+    accum = next(gen)
+            ^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/accumulator.py", line 92, in <genexpr>
+    gen = (x for x in items if x is not None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/rich/progress.py", line 1231, in track
+    for value in sequence:
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1552, in automatic_retries
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1522, in automatic_retries
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1841, in _work_function
+    raise Exception(f"Failed processing file: {item!r}") from e
+Exception: Failed processing file: WorkItem(dataset='TTto2L2Nu_2024', filename='file:/cms/data/store/mc/RunIII2024Summer24NanoAODv15/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/NANOAODSIM/150X_mcRun3_2024_realistic_v2-v3/100000/04799c10-c397-4cba-a1ad-8a0a86cdbaa0.root', treename='Events', entrystart=0, entrystop=164198, fileuuid=b'\xb86\xf2\xaa u\x11\xf0\x84\xcdd\xbe\xe1\x83\xbe\xef', usermeta={'das_names': "['/TTto2L2Nu_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v3/NANOAODSIM']", 'sample': 'TTTo2L2Nu', 'isMC': 'True', 'xsec': '97.9016', 'nevents': '470123263', 'size': '1491578907810', 'year': '2024'})

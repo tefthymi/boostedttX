@@ -24,6 +24,13 @@ from pocket_coffea.lib.parton_provenance import *
 from pocket_coffea.lib.deltaR_matching import metric_eta, metric_phi
 from pocket_coffea.lib.deltaR_matching import object_matching
 from pocket_coffea.lib.jets import compute_jetId, jet_selection
+from parton_provenance_DiLepton import (
+        get_partons_provenance_ttHbb_dileptonic,
+        get_partons_provenance_TTZToBB_dileptonic,
+        get_partons_provenance_ttbb4F_dileptonic,
+        get_partons_provenance_tt5F
+)
+
 
 sig = ['ttHTobb', 'ttHToNonbb','TTZToBB', 'TTZToQQ', 'TTZToLLNuNu']
 
@@ -146,7 +153,7 @@ class ZHbbBaseProcessor (BaseProcessorABC):
         print("quarks", quarks.pdgId)
         # Get the interpretation
         if self._sample in ['ttHTobb']:
-            prov = get_partons_provenance_ttHbb(
+            prov = get_partons_provenance_ttHbb_dileptonic(
                 ak.Array(quarks.pdgId, behavior={}), ak.ArrayBuilder()
             ).snapshot()
             print("ttHTobb", ak.Array(quarks.pdgId, behavior={}))
@@ -157,7 +164,7 @@ class ZHbbBaseProcessor (BaseProcessorABC):
             higgs = higgs[higgs.pdgId == 25]
             ak8prov = 1 * ak.ones_like(higgs.pt)
         elif self._sample in ['TTZToBB', 'TTZToQQ']:
-            prov = get_partons_provenance_ttHbb(
+            prov = get_partons_provenance_TTZToBB_dileptonic(
                 ak.Array(quarks.pdgId, behavior={}), ak.ArrayBuilder()
             ).snapshot()
             print("TTZToBB-QQ", ak.Array(quarks.pdgId, behavior={}))
@@ -168,14 +175,14 @@ class ZHbbBaseProcessor (BaseProcessorABC):
             higgs = higgs[higgs.pdgId == 23]
             ak8prov = 1 * ak.ones_like(higgs.pt)
         elif self._sample == "TTbb_2L2Nu":
-            prov = get_partons_provenance_ttbb4F(
+            prov = get_partons_provenance_ttbb4F_dileptonic(
                 ak.Array(quarks.pdgId, behavior={}), ak.ArrayBuilder()
             ).snapshot()
             print("TTbb_2L2Nu", ak.Array(quarks.pdgId, behavior={}))
 
             ak8prov = -1 * ak.ones_like(higgs.pt)
         elif self._sample == "TTTo2L2Nu":
-            prov = get_partons_provenance_tt5F(
+            prov = get_partons_provenance_tt5F_dileptonic(
                 ak.Array(quarks.pdgId, behavior={}), ak.ArrayBuilder()
             ).snapshot()
             print("TTTo2L2Nu", ak.Array(quarks.pdgId, behavior={}))

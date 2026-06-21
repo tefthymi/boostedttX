@@ -8,6 +8,7 @@ default_nano_version:
   2023_preBPix: 12
   2023_postBPix: 12
   '2024': 15
+  '2025': 15
 pileupJSONfiles:
   2016_PreVFP:
     file: /cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run2-2016preVFP-UL-NanoAODv9/latest/puWeights.json.gz
@@ -36,6 +37,9 @@ pileupJSONfiles:
   '2024':
     file: /cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/puWeights_BCDEFGHI.json.gz
     name: Collisions24_BCDEFGHI_goldenJSON
+  '2025':
+    file: /cvmfs/cms-griddata.cern.ch/cat/metadata/LUM/Run3-25Prompt-Summer24-NanoAODv15/latest/puWeights_2025pp_Golden_Summer24_25ns_69200ub.json.gz
+    name: Collisions25_goldenJSON
 event_flags:
   '2018':
   - goodVertices
@@ -112,6 +116,14 @@ event_flags:
   - hfNoisyHitsFilter
   - eeBadScFilter
   - ecalBadCalibFilter
+  '2025':
+  - goodVertices
+  - globalSuperTightHalo2016Filter
+  - EcalDeadCellTriggerPrimitiveFilter
+  - BadPFMuonFilter
+  - BadPFMuonDzFilter
+  - hfNoisyHitsFilter
+  - eeBadScFilter
 event_flags_data:
   '2018':
   - eeBadScFilter
@@ -130,6 +142,8 @@ event_flags_data:
   2023_postBPix:
   - eeBadScFilter
   '2024':
+  - eeBadScFilter
+  '2025':
   - eeBadScFilter
 lumi:
   picobarns:
@@ -205,7 +219,7 @@ default_jets_calibration:
   factory_config_clib:
     AK4PFchs:
       2016_PreVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL16APV_V7_MC
         jec_data:
           B: Summer19UL16APV_RunBCD_V7_DATA
@@ -216,13 +230,13 @@ default_jets_calibration:
         jer: Summer20UL16APV_JRV3_MC
         level: L1L2L3Res
       2016_PostVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL16_V7_MC
         jec_data: Summer19UL16_RunFGH_V7_DATA
         jer: Summer20UL16_JRV3_MC
         level: L1L2L3Res
       '2017':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL17_V5_MC
         jec_data:
           B: Summer19UL17_RunB_V5_DATA
@@ -233,7 +247,7 @@ default_jets_calibration:
         jer: Summer19UL17_JRV2_MC
         level: L1L2L3Res
       '2018':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL18_V5_MC
         jec_data:
           A: Summer19UL18_RunA_V5_DATA
@@ -244,38 +258,44 @@ default_jets_calibration:
         level: L1L2L3Res
     AK4PFPuppi:
       2022_preEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer22_22Sep2023_V3_MC
         jec_data: Summer22_22Sep2023_V3_DATA
         jer: Summer22_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2022_postEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer22EE_22Sep2023_V3_MC
         jec_data: Summer22EE_22Sep2023_V3_DATA
         jer: Summer22EE_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2023_preBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer23Prompt23_V3_MC
         jec_data: Summer23Prompt23_V3_DATA
         jer: Summer23Prompt23_RunCv1234_JRV1_MC
         level: L1L2L3Res
       2023_postBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer23BPixPrompt23_V3_MC
         jec_data: Summer23BPixPrompt23_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
       '2024':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2025-12-02/jet_jerc.json.gz
         jec_mc: Summer24Prompt24_V2_MC
         jec_data: Summer24Prompt24_V2_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
+      '2025':
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-25Prompt-Winter25-NanoAODv15/2026-02-09/jet_jerc.json.gz
+        jec_mc: Winter25Prompt25_V3_MC
+        jec_data: Winter25Prompt25_V3_DATA
+        jer: Summer23BPixPrompt23_RunD_JRV1_MC
+        level: L1L2L3Res
     AK8PFPuppi:
       2016_PreVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL16APV_V7_MC
         jec_data:
           B: Summer19UL16APV_RunBCD_V7_DATA
@@ -286,13 +306,13 @@ default_jets_calibration:
         jer: Summer20UL16APV_JRV3_MC
         level: L1L2L3Res
       2016_PostVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL16_V7_MC
         jec_data: Summer19UL16_RunFGH_V7_DATA
         jer: Summer20UL16_JRV3_MC
         level: L1L2L3Res
       '2017':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL17_V5_MC
         jec_data:
           B: Summer19UL17_RunB_V5_DATA
@@ -303,7 +323,7 @@ default_jets_calibration:
         jer: Summer19UL17_JRV2_MC
         level: L1L2L3Res
       '2018':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL18_V5_MC
         jec_data:
           A: Summer19UL18_RunA_V5_DATA
@@ -313,33 +333,39 @@ default_jets_calibration:
         jer: Summer19UL18_JRV2_MC
         level: L1L2L3Res
       2022_preEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer22_22Sep2023_V3_MC
         jec_data: Summer22_22Sep2023_V3_DATA
         jer: Summer22_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2022_postEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer22EE_22Sep2023_V3_MC
         jec_data: Summer22EE_22Sep2023_V3_DATA
         jer: Summer22EE_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2023_preBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer23Prompt23_V3_MC
         jec_data: Summer23Prompt23_V3_DATA
         jer: Summer23Prompt23_RunCv1234_JRV1_MC
         level: L1L2L3Res
       2023_postBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer23BPixPrompt23_V3_MC
         jec_data: Summer23BPixPrompt23_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
       '2024':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2025-12-02/fatJet_jerc.json.gz
         jec_mc: Summer24Prompt24_V2_MC
         jec_data: Summer24Prompt24_V2_DATA
+        jer: Summer23BPixPrompt23_RunD_JRV1_MC
+        level: L1L2L3Res
+      '2025':
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-25Prompt-Winter25-NanoAODv15/2026-02-09/fatJet_jerc.json.gz
+        jec_mc: Winter25Prompt25_V3_MC
+        jec_data: Winter25Prompt25_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
   variations:
@@ -463,6 +489,19 @@ default_jets_calibration:
         - JES_Regrouped_RelativeBal
         - JES_Regrouped_RelativeSample_2024
         - JER
+        '2025':
+        - JES_Regrouped_Absolute
+        - JES_Regrouped_Absolute_2025
+        - JES_Regrouped_FlavorQCD
+        - JES_Regrouped_EC2
+        - JES_Regrouped_EC2_2025
+        - JES_Regrouped_HF
+        - JES_Regrouped_HF_2025
+        - JES_Regrouped_BBEC1
+        - JES_Regrouped_BBEC1_2025
+        - JES_Regrouped_RelativeBal
+        - JES_Regrouped_RelativeSample_2025
+        - JER
       AK8PFPuppi:
         2016_PreVFP:
         - JES_Regrouped_Absolute
@@ -581,6 +620,19 @@ default_jets_calibration:
         - JES_Regrouped_RelativeBal
         - JES_Regrouped_RelativeSample_2024
         - JER
+        '2025':
+        - JES_Regrouped_Absolute
+        - JES_Regrouped_Absolute_2025
+        - JES_Regrouped_FlavorQCD
+        - JES_Regrouped_EC2
+        - JES_Regrouped_EC2_2025
+        - JES_Regrouped_HF
+        - JES_Regrouped_HF_2025
+        - JES_Regrouped_BBEC1
+        - JES_Regrouped_BBEC1_2025
+        - JES_Regrouped_RelativeBal
+        - JES_Regrouped_RelativeSample_2025
+        - JER
     total_variation:
       AK4PFchs:
         2016_PreVFP:
@@ -623,6 +675,9 @@ default_jets_calibration:
         '2024':
         - JES_Total
         - JER
+        '2025':
+        - JES_Total
+        - JER
       AK4PFPuppi:
         2022_preEE:
         - JES_Total
@@ -639,11 +694,14 @@ default_jets_calibration:
         '2024':
         - JES_Total
         - JER
+        '2025':
+        - JES_Total
+        - JER
 jets_calibration:
   jet_types:
     AK4PFchs:
       2016_PreVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL16APV_V7_MC
         jec_data:
           B: Summer19UL16APV_RunBCD_V7_DATA
@@ -654,13 +712,13 @@ jets_calibration:
         jer: Summer20UL16APV_JRV3_MC
         level: L1L2L3Res
       2016_PostVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL16_V7_MC
         jec_data: Summer19UL16_RunFGH_V7_DATA
         jer: Summer20UL16_JRV3_MC
         level: L1L2L3Res
       '2017':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL17_V5_MC
         jec_data:
           B: Summer19UL17_RunB_V5_DATA
@@ -671,7 +729,7 @@ jets_calibration:
         jer: Summer19UL17_JRV2_MC
         level: L1L2L3Res
       '2018':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL18_V5_MC
         jec_data:
           A: Summer19UL18_RunA_V5_DATA
@@ -682,38 +740,44 @@ jets_calibration:
         level: L1L2L3Res
     AK4PFPuppi:
       2022_preEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer22_22Sep2023_V3_MC
         jec_data: Summer22_22Sep2023_V3_DATA
         jer: Summer22_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2022_postEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer22EE_22Sep2023_V3_MC
         jec_data: Summer22EE_22Sep2023_V3_DATA
         jer: Summer22EE_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2023_preBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer23Prompt23_V3_MC
         jec_data: Summer23Prompt23_V3_DATA
         jer: Summer23Prompt23_RunCv1234_JRV1_MC
         level: L1L2L3Res
       2023_postBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer23BPixPrompt23_V3_MC
         jec_data: Summer23BPixPrompt23_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
       '2024':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2025-12-02/jet_jerc.json.gz
         jec_mc: Summer24Prompt24_V2_MC
         jec_data: Summer24Prompt24_V2_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
+      '2025':
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-25Prompt-Winter25-NanoAODv15/2026-02-09/jet_jerc.json.gz
+        jec_mc: Winter25Prompt25_V3_MC
+        jec_data: Winter25Prompt25_V3_DATA
+        jer: Summer23BPixPrompt23_RunD_JRV1_MC
+        level: L1L2L3Res
     AK4CorrT1METJetchs:
       2016_PreVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL16APV_V7_MC
         jec_data:
           B: Summer19UL16APV_RunBCD_V7_DATA
@@ -724,13 +788,13 @@ jets_calibration:
         jer: Summer20UL16APV_JRV3_MC
         level: L1L2L3Res
       2016_PostVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL16_V7_MC
         jec_data: Summer19UL16_RunFGH_V7_DATA
         jer: Summer20UL16_JRV3_MC
         level: L1L2L3Res
       '2017':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL17_V5_MC
         jec_data:
           B: Summer19UL17_RunB_V5_DATA
@@ -741,7 +805,7 @@ jets_calibration:
         jer: Summer19UL17_JRV2_MC
         level: L1L2L3Res
       '2018':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/2025-04-11/jet_jerc.json.gz
         jec_mc: Summer19UL18_V5_MC
         jec_data:
           A: Summer19UL18_RunA_V5_DATA
@@ -752,38 +816,44 @@ jets_calibration:
         level: L1L2L3Res
     AK4CorrT1METJetPuppi:
       2022_preEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer22_22Sep2023_V3_MC
         jec_data: Summer22_22Sep2023_V3_DATA
         jer: Summer22_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2022_postEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer22EE_22Sep2023_V3_MC
         jec_data: Summer22EE_22Sep2023_V3_DATA
         jer: Summer22EE_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2023_preBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer23Prompt23_V3_MC
         jec_data: Summer23Prompt23_V3_DATA
         jer: Summer23Prompt23_RunCv1234_JRV1_MC
         level: L1L2L3Res
       2023_postBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/2026-04-13/jet_jerc.json.gz
         jec_mc: Summer23BPixPrompt23_V3_MC
         jec_data: Summer23BPixPrompt23_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
       '2024':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/jet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2025-12-02/jet_jerc.json.gz
         jec_mc: Summer24Prompt24_V2_MC
         jec_data: Summer24Prompt24_V2_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
+      '2025':
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-25Prompt-Winter25-NanoAODv15/2026-02-09/jet_jerc.json.gz
+        jec_mc: Winter25Prompt25_V3_MC
+        jec_data: Winter25Prompt25_V3_DATA
+        jer: Summer23BPixPrompt23_RunD_JRV1_MC
+        level: L1L2L3Res
     AK8PFPuppi:
       2016_PreVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016preVFP-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL16APV_V7_MC
         jec_data:
           B: Summer19UL16APV_RunBCD_V7_DATA
@@ -794,13 +864,13 @@ jets_calibration:
         jer: Summer20UL16APV_JRV3_MC
         level: L1L2L3Res
       2016_PostVFP:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2016postVFP-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL16_V7_MC
         jec_data: Summer19UL16_RunFGH_V7_DATA
         jer: Summer20UL16_JRV3_MC
         level: L1L2L3Res
       '2017':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2017-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL17_V5_MC
         jec_data:
           B: Summer19UL17_RunB_V5_DATA
@@ -811,7 +881,7 @@ jets_calibration:
         jer: Summer19UL17_JRV2_MC
         level: L1L2L3Res
       '2018':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run2-2018-UL-NanoAODv9/2025-04-11/fatJet_jerc.json.gz
         jec_mc: Summer19UL18_V5_MC
         jec_data:
           A: Summer19UL18_RunA_V5_DATA
@@ -821,33 +891,39 @@ jets_calibration:
         jer: Summer19UL18_JRV2_MC
         level: L1L2L3Res
       2022_preEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer22_22Sep2023_V3_MC
         jec_data: Summer22_22Sep2023_V3_DATA
         jer: Summer22_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2022_postEE:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer22EE_22Sep2023_V3_MC
         jec_data: Summer22EE_22Sep2023_V3_DATA
         jer: Summer22EE_22Sep2023_JRV1_MC
         level: L1L2L3Res
       2023_preBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer23Prompt23_V3_MC
         jec_data: Summer23Prompt23_V3_DATA
         jer: Summer23Prompt23_RunCv1234_JRV1_MC
         level: L1L2L3Res
       2023_postBPix:
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/2026-04-13/fatJet_jerc.json.gz
         jec_mc: Summer23BPixPrompt23_V3_MC
         jec_data: Summer23BPixPrompt23_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
       '2024':
-        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/fatJet_jerc.json.gz
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/2025-12-02/fatJet_jerc.json.gz
         jec_mc: Summer24Prompt24_V2_MC
         jec_data: Summer24Prompt24_V2_DATA
+        jer: Summer23BPixPrompt23_RunD_JRV1_MC
+        level: L1L2L3Res
+      '2025':
+        json_path: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-25Prompt-Winter25-NanoAODv15/2026-02-09/fatJet_jerc.json.gz
+        jec_mc: Winter25Prompt25_V3_MC
+        jec_data: Winter25Prompt25_V3_DATA
         jer: Summer23BPixPrompt23_RunD_JRV1_MC
         level: L1L2L3Res
   collection:
@@ -887,6 +963,10 @@ jets_calibration:
       AK4PFPuppi: Jet
       AK4CorrT1METJetPuppi: CorrT1METJet
       AK8PFPuppi: FatJet
+    '2025':
+      AK4PFPuppi: Jet
+      AK4CorrT1METJetPuppi: CorrT1METJet
+      AK8PFPuppi: FatJet
   collection_name_alias:
     2016_PreVFP:
       AK4CorrT1METJetchs: AK4PFchs
@@ -905,6 +985,8 @@ jets_calibration:
     2023_postBPix:
       AK4CorrT1METJetPuppi: AK4PFPuppi
     '2024':
+      AK4CorrT1METJetPuppi: AK4PFPuppi
+    '2025':
       AK4CorrT1METJetPuppi: AK4PFPuppi
   merge_collections_for_variations:
     2016_PreVFP:
@@ -943,6 +1025,10 @@ jets_calibration:
       AK4PFPuppi:
       - AK4PFPuppi
       - AK4CorrT1METJetPuppi
+    '2025':
+      AK4PFPuppi:
+      - AK4PFPuppi
+      - AK4CorrT1METJetPuppi
   sort_by_pt:
     2016_PreVFP:
       AK4PFchs: true
@@ -959,18 +1045,33 @@ jets_calibration:
     2022_preEE:
       AK4PFPuppi: true
       AK8PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
     2022_postEE:
       AK4PFPuppi: true
       AK8PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
     2023_preBPix:
       AK4PFPuppi: true
       AK8PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
     2023_postBPix:
       AK4PFPuppi: true
       AK8PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
     '2024':
       AK4PFPuppi: true
       AK8PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
+    '2025':
+      AK4PFPuppi: true
+      AK8PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
   apply_jec_MC:
     2016_PreVFP:
       AK4PFchs: true
@@ -1005,6 +1106,11 @@ jets_calibration:
       AK4PFPuppiPNetRegressionPlusNeutrino: true
       AK8PFPuppi: true
     '2024':
+      AK4PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
+      AK8PFPuppi: true
+    '2025':
       AK4PFPuppi: true
       AK4PFPuppiPNetRegression: true
       AK4PFPuppiPNetRegressionPlusNeutrino: true
@@ -1047,6 +1153,11 @@ jets_calibration:
       AK4PFPuppiPNetRegression: true
       AK4PFPuppiPNetRegressionPlusNeutrino: true
       AK8PFPuppi: true
+    '2025':
+      AK4PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
+      AK8PFPuppi: true
   apply_jec_Data:
     2016_PreVFP:
       AK4PFchs: false
@@ -1081,6 +1192,11 @@ jets_calibration:
       AK4PFPuppiPNetRegressionPlusNeutrino: true
       AK8PFPuppi: true
     '2024':
+      AK4PFPuppi: true
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
+      AK8PFPuppi: true
+    '2025':
       AK4PFPuppi: true
       AK4PFPuppiPNetRegression: true
       AK4PFPuppiPNetRegressionPlusNeutrino: true
@@ -1132,6 +1248,12 @@ jets_calibration:
       AK4CorrT1METJetPuppi: false
       AK4PFPuppiPNetRegression: true
       AK4PFPuppiPNetRegressionPlusNeutrino: true
+    '2025':
+      AK4PFPuppi: false
+      AK8PFPuppi: false
+      AK4CorrT1METJetPuppi: false
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
   apply_pt_regr_Data:
     2016_PreVFP:
       AK4PFchs: false
@@ -1174,6 +1296,12 @@ jets_calibration:
       AK4PFPuppiPNetRegression: true
       AK4PFPuppiPNetRegressionPlusNeutrino: true
     '2024':
+      AK4PFPuppi: false
+      AK8PFPuppi: false
+      AK4CorrT1METJetPuppi: false
+      AK4PFPuppiPNetRegression: true
+      AK4PFPuppiPNetRegressionPlusNeutrino: true
+    '2025':
       AK4PFPuppi: false
       AK8PFPuppi: false
       AK4CorrT1METJetPuppi: false
@@ -1259,6 +1387,9 @@ jets_calibration:
       '2024':
       - JES_Total
       - JER
+      '2025':
+      - JES_Total
+      - JER
     AK4PFPuppi:
       2022_preEE:
       - JES_Total
@@ -1273,6 +1404,9 @@ jets_calibration:
       - JES_Total
       - JER
       '2024':
+      - JES_Total
+      - JER
+      '2025':
       - JES_Total
       - JER
 jet_scale_factors:
@@ -1307,6 +1441,9 @@ jet_scale_factors:
       name: deepJet_shape
     '2024':
       file: /cvmfs/cms-griddata.cern.ch/cat/metadata/BTV/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/btagging.json.gz
+      name: UParTAK4
+    '2025':
+      file: /cvmfs/cms-griddata.cern.ch/cat/metadata/BTV/Run3-25Prompt-Summer24-NanoAODv15/latest/btagging.json.gz
       name: UParTAK4
   ctagSF:
     2016_PreVFP:
@@ -1386,12 +1523,16 @@ jet_scale_factors:
     '2024':
       file: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/jetvetomaps.json.gz
       name: Summer24Prompt24_RunBCDEFGHI_V1
+    '2025':
+      file: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-25Prompt-Winter25-NanoAODv15/latest/jetvetomaps.json.gz
+      name: Summer25Prompt25_RunBCDEFGHI_V1
   jet_id:
     2022_preEE: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22CDSep23-Summer22-NanoAODv12/latest/jetid.json.gz
     2022_postEE: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-22EFGSep23-Summer22EE-NanoAODv12/latest/jetid.json.gz
     2023_preBPix: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23CSep23-Summer23-NanoAODv12/latest/jetid.json.gz
     2023_postBPix: /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/jetid.json.gz
     '2024': /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/jetid.json.gz
+    '2025': /cvmfs/cms-griddata.cern.ch/cat/metadata/JME/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/jetid.json.gz
 met_calibration:
   2016_PreVFP:
     apply_MC: true
@@ -1450,6 +1591,13 @@ met_calibration:
     CorrT1METJet_collection: CorrT1METJet
     Jet_collection: Jet
   '2024':
+    apply_MC: true
+    apply_data: true
+    RawMET_collection: RawPuppiMET
+    MET_collection: PuppiMET
+    CorrT1METJet_collection: CorrT1METJet
+    Jet_collection: Jet
+  '2025':
     apply_MC: true
     apply_data: true
     RawMET_collection: RawPuppiMET
@@ -1604,6 +1752,16 @@ btagging:
         T: 0.4648
         XT: 0.6298
         XXT: 0.9739
+    '2025':
+      reference:
+        btagging_WP: https://btv-wiki.docs.cern.ch/ScaleFactors/Run3Prompt25/#ak4-b-tagging
+      btagging_algorithm: btagUParTAK4B
+      btagging_WP:
+        L: 0.0246
+        M: 0.1272
+        T: 0.4648
+        XT: 0.6298
+        XXT: 0.9739
 lepton_scale_factors:
   electron_sf:
     collection: ElectronGood
@@ -1696,6 +1854,15 @@ lepton_scale_factors:
           pt_lt_20: RecoBelow20
           pt_gt_20_lt_75: Reco20to75
           pt_gt_75: RecoAbove75
+      '2025':
+        files:
+          reco: /cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/latest/electron.json.gz
+          id: /cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/latest/electron.json.gz
+        name: Electron-ID-SF
+        reco:
+          pt_lt_20: RecoBelow20
+          pt_gt_20_lt_75: Reco20to75
+          pt_gt_75: RecoAbove75
     promptMVA_jsons:
       2022_preEE:
         file: /usr/local/lib/python3.11/site-packages/pocket_coffea/parameters/custom_SFs/electron_promptMVA/2022/electron_mvaTTH_2022PreEE.json.gz
@@ -1747,6 +1914,11 @@ lepton_scale_factors:
       '2024':
         id: 2024Prompt
         reco: 2024Prompt
+        trigger: 2024Prompt
+      '2025':
+        id: 2025Prompt
+        reco: 2025Prompt
+        trigger: 2025Prompt
     scale_and_smearing:
       apply:
         2016_PreVFP: false
@@ -1758,6 +1930,7 @@ lepton_scale_factors:
         2023_preBPix: true
         2023_postBPix: true
         '2024': true
+        '2025': true
       correctionlib_config:
         2022_preEE:
           file: /cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-22CDSep23-Summer22-NanoAODv12/latest/electronSS_EtDependent.json.gz
@@ -1789,6 +1962,12 @@ lepton_scale_factors:
             scale: Scale
             smear: SmearAndSyst
           et_dependent: true
+        '2025':
+          file: /cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-25Prompt-Summer24-NanoAODv15/latest/electronSS_EtDependent.json.gz
+          correction_name:
+            scale: Scale
+            smear: SmearAndSyst
+          et_dependent: true
     trigger_sf:
       2016_PreVFP:
         name: ???
@@ -1803,7 +1982,6 @@ lepton_scale_factors:
         name: ???
         file: ???
       2022_preEE:
-        2022_preEE: null
         name: Electron-HLT-SF
         file: /cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-22CDSep23-Summer22-NanoAODv12/latest/electronHlt.json.gz
         path: HLT_SF_Ele30_MVAiso80ID
@@ -1819,6 +1997,14 @@ lepton_scale_factors:
         name: Electron-HLT-SF
         file: /cvmfs/cms-griddata.cern.ch/cat/metadata/EGM/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/electronHlt.json.gz
         path: HLT_SF_Ele30_MVAiso80ID
+      '2024':
+        name: Electron-HLT-SF
+        file: ???
+        path: ???
+      '2025':
+        name: Electron-HLT-SF
+        file: ???
+        path: ???
   muon_sf:
     collection: MuonGood
     sf_name:
@@ -1858,6 +2044,10 @@ lepton_scale_factors:
         id: NUM_TightID_DEN_TrackerMuons
         iso: NUM_LoosePFIso_DEN_TightID
         trigger: NUM_IsoMu24_DEN_CutBasedIdTight_and_PFIsoTight
+      '2025':
+        id: NUM_TightID_DEN_TrackerMuons
+        iso: NUM_LoosePFIso_DEN_TightID
+        trigger: NUM_IsoMu24_DEN_CutBasedIdTight_and_PFIsoTight
     JSONfiles:
       2016_PreVFP:
         file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run2-2016preVFP-UL-NanoAODv9/latest/muon_Z.json.gz
@@ -1877,6 +2067,8 @@ lepton_scale_factors:
         file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-23DSep23-Summer23BPix-NanoAODv12/latest/muon_Z.json.gz
       '2024':
         file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/muon_Z.json.gz
+      '2025':
+        file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/latest/muon_Z.json.gz
     rochester:
       apply:
         2016_PreVFP: true
@@ -1888,6 +2080,7 @@ lepton_scale_factors:
         2023_preBPix: false
         2023_postBPix: false
         '2024': false
+        '2025': false
       so_path: /usr/local/lib/python3.11/site-packages/pocket_coffea/parameters/roccor/RoccoR.so
       txt_file:
         2016_PreVFP: /usr/local/lib/python3.11/site-packages/pocket_coffea/parameters/roccor/RoccoR2016aUL.txt
@@ -1905,6 +2098,7 @@ lepton_scale_factors:
         2023_preBPix: true
         2023_postBPix: true
         '2024': true
+        '2025': true
       correctionlib_config:
         2022_preEE:
           file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-22CDSep23-Summer22-NanoAODv12/latest/muon_scalesmearing.json.gz
@@ -1931,6 +2125,11 @@ lepton_scale_factors:
           correction_name:
             cb: cb_params
             poly: poly_params
+        '2025':
+          file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/latest/muon_scalesmearing.json.gz
+          correction_name:
+            cb: cb_params
+            poly: poly_params
     promptMVA_jsons:
       2022_preEE:
         file: /usr/local/lib/python3.11/site-packages/pocket_coffea/parameters/custom_SFs/muon_promptMVA/2022/muon_mvaTTH_2022_SF.json.gz
@@ -1946,6 +2145,12 @@ lepton_scale_factors:
         model_weights: /usr/local/lib/python3.11/site-packages/pocket_coffea/parameters/custom_SFs/muon_promptMVA/Muon-mvaTTH.2022EE.weights.json
       '2024':
         file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-24CDEReprocessingFGHIPrompt-Summer24-NanoAODv15/latest/muon_Z.json.gz
+        keys:
+        - NUM_LoosePFIso_DEN_MediumID
+        - NUM_MediumID_DEN_TrackerMuons
+        - NUM_promptMVA_WP64ID_DEN_MediumID
+      '2025':
+        file: /cvmfs/cms-griddata.cern.ch/cat/metadata/MUO/Run3-25Prompt-Summer24-NanoAODv15/latest/muon_Z.json.gz
         keys:
         - NUM_LoosePFIso_DEN_MediumID
         - NUM_MediumID_DEN_TrackerMuons

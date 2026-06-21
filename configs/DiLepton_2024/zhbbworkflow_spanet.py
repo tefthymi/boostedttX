@@ -28,7 +28,7 @@ from parton_provenance_DiLepton import (
         get_partons_provenance_ttHbb_dileptonic,
         get_partons_provenance_TTZToBB_dileptonic,
         get_partons_provenance_ttbb4F_dileptonic,
-        get_partons_provenance_tt5F
+        get_partons_provenance_tt5F_dileptonic
 )
 
 

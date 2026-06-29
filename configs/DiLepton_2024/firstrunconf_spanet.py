@@ -35,30 +35,30 @@ cfg = Configurator(
         parameters = parameters,
         datasets = {
             "jsons": [f"{localdir}/datasets/ttHTobb.json",
-                      #f"{localdir}/datasets/ttHToNonbb.json",
+                      f"{localdir}/datasets/ttHToNonbb.json",
                       #f"{localdir}/datasets/TTZToBB.json",
                       f"{localdir}/datasets/TTZToQQ.json",
                       #f"{localdir}/datasets/TTZToLLNuNu.json",
-                      #f"{localdir}/datasets/TTbb_Hadronic.json",
+                      f"{localdir}/datasets/TTbb_Hadronic.json",
                       f"{localdir}/datasets/TTbb_2L2Nu.json",
-                      #f"{localdir}/datasets/TTbb_SemiLeptonic.json",
-                      #f"{localdir}/datasets/TTToHadronic.json",
+                      f"{localdir}/datasets/TTbb_SemiLeptonic.json",
+                      f"{localdir}/datasets/TTToHadronic.json",
                       f"{localdir}/datasets/TTTo2L2Nu.json",
-                      #f"{localdir}/datasets/TTToSemiLeptonic.json"
+                      f"{localdir}/datasets/TTToSemiLeptonic.json"
                 ],
             "filter": {
                 "samples":  [
                             "ttHTobb",
-                            #"ttHToNonbb",
+                            "ttHToNonbb",
                             "TTZToQQ",
                             #"TTZToLLNuNu",
                             #"TTZToBB",
-                            #"TTbb_Hadronic",
-                            #"TTbb_SemiLeptonic",
+                            "TTbb_Hadronic",
+                            "TTbb_SemiLeptonic",
                             "TTbb_2L2Nu",
-                            #"TTToHadronic",
+                            "TTToHadronic",
                             "TTTo2L2Nu",
-                            #"TTToSemiLeptonic",
+                            "TTToSemiLeptonic",
                 ],
                 "samples_exclude": [],
                 "year": ['2024']
@@ -166,7 +166,7 @@ cfg = Configurator(
                         ),
                         ColOut(
                             "PartonMatched",
-                            ["pt", "eta", "phi","mass", "pdgId", "dRMatchedJet"], # "provenance"],
+                            ["pt", "eta", "phi","mass", "pdgId", "dRMatchedJet", "provenance"],
                         ),
                         ColOut(
                             "JetGood",

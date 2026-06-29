@@ -224,15 +224,35 @@ class ZHbbBaseProcessor (BaseProcessorABC):
         ]
 
         self.events["Parton"] = quarks
-        self.events["PartonMatched"] = ak.with_field(
-            matched_quarks, deltaR_matched, "dRMatchedJet"
-        )
+        #self.events["PartonMatched"] = ak.with_field(
+        #    matched_quarks, deltaR_matched, "dRMatchedJet"
+        #)
+        self.events["PartonMatched"] = ak.zip({
+            "pt": ak.fill_none(matched_quarks.pt, -999.),
+            "eta": ak.fill_none(matched_quarks.eta, -999.),
+            "phi": ak.fill_none(matched_quarks.phi, -999.),
+            "mass": ak.fill_none(matched_quarks.mass, -999.),
+            "pdgId": ak.fill_none(matched_quarks.pdgId, -999),
+            "provenance": ak.fill_none(matched_quarks.provenance, -999.),
+            "dRMatchedJet": ak.fill_none(deltaR_matched, -999.),
+        })
+
         print("pt: ", self.events.PartonMatched.pt)
         print("eta: ",  self.events.PartonMatched.eta)
         print("mass: ", self.events.PartonMatched.mass)
         print("pdgId: ", self.events.PartonMatched.pdgId)
         print("provenance: ",  self.events.PartonMatched.provenance)
         print("dRMatchedHet: ",  self.events.PartonMatched.dRMatchedJet)
+
+        ############### print gen_match efficiency ################
+        matched_mask = ~ak.is_none(self.events.PartonMatched, axis=-1)
+        n_matched = ak.sum(matched_mask)
+        n_total = ak.sum(ak.ones_like(matched_mask))
+        print(f"Sample {self._sample}")
+        print(f"Matched jets   : {n_matched}")
+        print(f"Total jets     : {n_total}")
+        print(f"Match efficiency: {n_matched/n_total:.4f}")
+        ###########################################################
 
         self.events["JetGoodMatched"] = ak.with_field(
             matched_jets, deltaR_matched, "dRMatchedJet"

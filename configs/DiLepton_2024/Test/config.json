@@ -1149,9 +1149,9 @@
                 "name": "genMatchZHbb",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991912
+                "f_hash": 1464745991902
               },
-              "id": "genMatch__-8300818437402365407"
+              "id": "genMatch__-982713380937887217"
             }
           ],
           "non_genMatch": [
@@ -1163,9 +1163,9 @@
                 "name": "non_genMatchZHbb",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991922
+                "f_hash": 1464745991912
               },
-              "id": "genMatch__-9024699567724591368"
+              "id": "genMatch__-8752623799894970003"
             }
           ]
         },
@@ -1184,9 +1184,9 @@
                 "name": "genMatchZHbb",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991912
+                "f_hash": 1464745991902
               },
-              "id": "genMatch__-8300818437402365407"
+              "id": "genMatch__-982713380937887217"
             }
           ],
           "non_genMatch": [
@@ -1198,9 +1198,9 @@
                 "name": "non_genMatchZHbb",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991922
+                "f_hash": 1464745991912
               },
-              "id": "genMatch__-9024699567724591368"
+              "id": "genMatch__-8752623799894970003"
             }
           ]
         },
@@ -1221,9 +1221,9 @@
                 "name": "eq_genTtbarId_100",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991892
+                "f_hash": 1464745991882
               },
-              "id": "genTtbarId_100_eq_0__6122511315633431822"
+              "id": "genTtbarId_100_eq_0__-6560161194016568245"
             }
           ],
           "tt+C": [
@@ -1244,9 +1244,9 @@
                 "name": "eq_genTtbarId_100",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991892
+                "f_hash": 1464745991882
               },
-              "id": "genTtbarId_100_eq_41_42_43_44_45_46__2886726792936809317"
+              "id": "genTtbarId_100_eq_41_42_43_44_45_46__5169080644978187560"
             }
           ],
           "tt+B": [
@@ -1267,9 +1267,9 @@
                 "name": "eq_genTtbarId_100",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991892
+                "f_hash": 1464745991882
               },
-              "id": "genTtbarId_100_eq_51_52_53_54_55_56__-250237447251191340"
+              "id": "genTtbarId_100_eq_51_52_53_54_55_56__-7711428144084710008"
             }
           ]
         },
@@ -1290,9 +1290,9 @@
                 "name": "eq_genTtbarId_100",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991892
+                "f_hash": 1464745991882
               },
-              "id": "genTtbarId_100_eq_0__6122511315633431822"
+              "id": "genTtbarId_100_eq_0__-6560161194016568245"
             }
           ],
           "tt+C": [
@@ -1313,9 +1313,9 @@
                 "name": "eq_genTtbarId_100",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991892
+                "f_hash": 1464745991882
               },
-              "id": "genTtbarId_100_eq_41_42_43_44_45_46__2886726792936809317"
+              "id": "genTtbarId_100_eq_41_42_43_44_45_46__5169080644978187560"
             }
           ],
           "tt+B": [
@@ -1336,9 +1336,9 @@
                 "name": "eq_genTtbarId_100",
                 "module": "custom_cut_functions",
                 "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-                "f_hash": 1464745991892
+                "f_hash": 1464745991882
               },
-              "id": "genTtbarId_100_eq_51_52_53_54_55_56__-250237447251191340"
+              "id": "genTtbarId_100_eq_51_52_53_54_55_56__-7711428144084710008"
             }
           ]
         },
@@ -1356,9 +1356,9 @@
         "name": "precut",
         "module": "custom_cut_functions",
         "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-        "f_hash": 1464745991702
+        "f_hash": 1464745991692
       },
-      "id": "preSkimCut__779368948662218565"
+      "id": "preSkimCut__1592777844415708631"
     }
   ],
   "preselections": [
@@ -1370,9 +1370,9 @@
         "name": "event_selection",
         "module": "custom_cut_functions",
         "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-        "f_hash": 1464745991762
+        "f_hash": 1464745991752
       },
-      "id": "eventSelection__-1231984938044087300"
+      "id": "eventSelection__1802615861878735923"
     }
   ],
   "categories": {
@@ -1380,28 +1380,16 @@
     "categories": {
       "btag_mask": [
         {
-          "name": "network_cut",
+          "name": "vetoMu",
           "params": {},
           "collection": "events",
           "function": {
-            "name": "network_cut",
-            "module": "custom_cut_functions",
-            "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-            "f_hash": 1464745991712
-          },
-          "id": "network_cut__4096674433795337782"
-        },
-        {
-          "name": "btagMask",
-          "params": {},
-          "collection": "events",
-          "function": {
-            "name": "btag_mask",
+            "name": "vetoMu",
             "module": "custom_cut_functions",
             "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
             "f_hash": 1464745991842
           },
-          "id": "btagMask__-2077506270285328010"
+          "id": "vetoMu__2691612213056954375"
         },
         {
           "name": "vetoE",
@@ -1411,21 +1399,33 @@
             "name": "vetoE",
             "module": "custom_cut_functions",
             "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-            "f_hash": 1464745991872
+            "f_hash": 1464745991862
           },
-          "id": "vetoE__1886359709703611940"
+          "id": "vetoE__6560034039131811446"
         },
         {
-          "name": "vetoMu",
+          "name": "network_cut",
           "params": {},
           "collection": "events",
           "function": {
-            "name": "vetoMu",
+            "name": "network_cut",
             "module": "custom_cut_functions",
             "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
-            "f_hash": 1464745991852
+            "f_hash": 1464745991702
           },
-          "id": "vetoMu__691931792942518930"
+          "id": "network_cut__625136775257368530"
+        },
+        {
+          "name": "btagMask",
+          "params": {},
+          "collection": "events",
+          "function": {
+            "name": "btag_mask",
+            "module": "custom_cut_functions",
+            "src_file": "/cms/data/tefthymi/boostedttX/configs/DiLepton_2024/custom_cut_functions.py",
+            "f_hash": 1464745991832
+          },
+          "id": "btagMask__-8558977165762805950"
         }
       ]
     },
@@ -1499,7 +1499,7 @@
         "name": "CalibratorRegistry",
         "module": "pocket_coffea.lib.calibrators.calibrator",
         "src_file": "/usr/local/lib/python3.11/site-packages/pocket_coffea/lib/calibrators/calibrator.py",
-        "f_hash": 5864067307938
+        "f_hash": 5864067307630
       }
     },
     {
@@ -1508,7 +1508,7 @@
         "name": "CalibratorRegistry",
         "module": "pocket_coffea.lib.calibrators.calibrator",
         "src_file": "/usr/local/lib/python3.11/site-packages/pocket_coffea/lib/calibrators/calibrator.py",
-        "f_hash": 5864067307938
+        "f_hash": 5864067307630
       }
     },
     {
@@ -1517,7 +1517,7 @@
         "name": "CalibratorRegistry",
         "module": "pocket_coffea.lib.calibrators.calibrator",
         "src_file": "/usr/local/lib/python3.11/site-packages/pocket_coffea/lib/calibrators/calibrator.py",
-        "f_hash": 5864067307938
+        "f_hash": 5864067307630
       }
     },
     {
@@ -1526,7 +1526,7 @@
         "name": "CalibratorRegistry",
         "module": "pocket_coffea.lib.calibrators.calibrator",
         "src_file": "/usr/local/lib/python3.11/site-packages/pocket_coffea/lib/calibrators/calibrator.py",
-        "f_hash": 5864067307938
+        "f_hash": 5864067307630
       }
     }
   ],

@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/pocket_coffea/utils/logging.py", line 144, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1885, in __call__
+    wrapped_out = self.run(fileset, processor_instance, treename)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 2035, in run
+    wrapped_out, e = executor(chunks, closure, None)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 1003, in __call__
+    return _processwith(pool=poolinstance, mergepool=mergepoolinstance)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 987, in _processwith
+    raise e from None
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 972, in _processwith
+    merged = _watcher(FH, self, reducer, pool)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 402, in _watcher
+    batch = FH.fetch(len(FH.completed))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/coffea/processor/executor.py", line 286, in fetch
+    raise bad_futures[0].exception()
+Exception: Failed processing file: WorkItem(dataset='TTtoLNu2Q_2024', filename='file:/cms/data/store/mc/RunIII2024Summer24NanoAODv15/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/NANOAODSIM/150X_mcRun3_2024_realistic_v2-v2/2810000/fe877517-d0d0-4d3c-978c-8266622c6b77.root', treename='Events', entrystart=0, entrystop=147400, fileuuid=b'\xc3\x08)\xe4\x1b(\x11\xf0\x8bj\n \x00\n\xbe\xef', usermeta={'nevents': '484475057', 'size': '1551097626505', 'year': '2024', 'das_names': "['/TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM']", 'xsec': '405.4604', 'sample': 'TTToSemiLeptonic', 'isMC': 'True'})
